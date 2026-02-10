@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff2d88" />
+  <title>AKU ❤️ Valentine</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg1:#ff2d88;
+      --bg2:#ff3b30;
+      --bg3:#7c3aed;
+      --bg4:#ff7aa8;
+      --glass: rgba(255,255,255,.12);
+      --stroke: rgba(255,255,255,.7);
+      --shadow: rgba(0,0,0,.28);
+      --neon: #ffeff7;
+      --yes1:#ff2d88;
+      --yes2:#ff8ad9;
+      --yes3:#ff3b30;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:#fff;
+      font-family: Rubik, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      overflow:hidden;
+      -webkit-tap-highlight-color: transparent;
+      background:
+        radial-gradient(1200px 900px at 10% 20%, rgba(255,255,255,.25), transparent 55%),
+        radial-gradient(900px 700px at 90% 10%, rgba(255,255,255,.18), transparent 50%),
+        radial-gradient(1000px 800px at 50% 110%, rgba(255,255,255,.18), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+      background-size: 200% 200%;
+      animation: bgShift 9s ease-in-out infinite;
+    }
+
+    @keyframes bgShift{
+      0%{background-position: 0% 30%}
+      50%{background-position: 100% 70%}
+      100%{background-position: 0% 30%}
+    }
+
+    .stage{
+      position:relative;
+      width:100%;
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding: min(24px, 6vw);
+      isolation:isolate;
+    }
+
+    /* Soft bokeh / glow */
+    .stage::before,
+    .stage::after{
+      content:"";
+      position:absolute;
+      inset:-20%;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.22), transparent 20%),
+        radial-gradient(circle at 70% 25%, rgba(255,255,255,.18), transparent 18%),
+        radial-gradient(circle at 40% 80%, rgba(255,255,255,.14), transparent 22%),
+        radial-gradient(circle at 85% 70%, rgba(255,255,255,.12), transparent 20%);
+      filter: blur(14px);
+      opacity:.9;
+      animation: bokehFloat 10s ease-in-out infinite;
+      pointer-events:none;
+      z-index:-3;
+    }
+    .stage::after{
+      filter: blur(28px);
+      opacity:.55;
+      animation-duration: 14s;
+      mix-blend-mode: screen;
+    }
+    @keyframes bokehFloat{
+      0%{transform: translate3d(0,0,0) scale(1)}
+      50%{transform: translate3d(2%, -1%, 0) scale(1.05)}
+      100%{transform: translate3d(0,0,0) scale(1)}
+    }
+
+    canvas.fx{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:-2;
+    }
+
+    .glitter{
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.18), transparent 22%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.12), transparent 20%),
+        radial-gradient(circle at 55% 65%, rgba(255,255,255,.14), transparent 24%),
+        radial-gradient(circle at 30% 85%, rgba(255,255,255,.10), transparent 24%);
+      mix-blend-mode: screen;
+      opacity:.7;
+      filter: blur(0.2px);
+      animation: glitter 2.2s linear infinite;
+      pointer-events:none;
+      z-index:-1;
+    }
+    @keyframes glitter{
+      0%{transform: translateY(0)}
+      50%{transform: translateY(-1.2%)}
+      100%{transform: translateY(0)}
+    }
+
+    .card{
+      width:min(560px, 94vw);
+      padding: clamp(18px, 4.8vw, 34px);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.08));
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow:
+        0 18px 60px var(--shadow),
+        0 0 0 1px rgba(255,255,255,.08) inset;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), transparent 40%),
+        radial-gradient(circle at 70% 70%, rgba(255,255,255,.14), transparent 42%);
+      transform: rotate(12deg);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    .headline{
+      font-family: "Lilita One", system-ui;
+      margin: 0 0 18px;
+      font-size: clamp(34px, 9vw, 58px);
+      line-height: 1.02;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 16px rgba(255, 255, 255, .32),
+        0 0 34px rgba(255, 44, 136, .45),
+        0 10px 30px rgba(0,0,0,.25);
+      -webkit-text-stroke: 1.2px rgba(255,255,255,.55);
+      animation: pulseZoom 1.55s ease-in-out infinite;
+    }
+
+    @keyframes pulseZoom{
+      0%{transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,255,255,0))}
+      50%{transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(255,255,255,.22))}
+      100%{transform: scale(1)}
+    }
+
+    .sub{
+      margin: 0 0 18px;
+      opacity: .92;
+      font-weight: 700;
+      letter-spacing: .2px;
+      font-size: clamp(14px, 3.8vw, 16px);
+    }
+
+    .actions{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 8px;
+      position:relative;
+      min-height: 58px;
+    }
+
+    button{
+      appearance:none;
+      border:0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 900;
+      letter-spacing: .6px;
+      font-size: 18px;
+      min-width: 140px;
+      cursor:pointer;
+      transform: translateZ(0);
+      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+      user-select:none;
+      touch-action: manipulation;
+    }
+
+    .yes{
+      background: linear-gradient(135deg, var(--yes1), var(--yes2), var(--yes3));
+      box-shadow:
+        0 16px 34px rgba(255,45,136,.30),
+        0 0 0 2px rgba(255,255,255,.18) inset;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .yes::after{
+      content:"";
+      position:absolute;
+      inset:-60%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.42), transparent 38%);
+      transform: rotate(18deg);
+      opacity:.55;
+    }
+
+    .yes:active{transform: scale(.97)}
+    .yes:hover{transform: translateY(-2px) scale(1.01); filter: saturate(1.08)}
+
+    .no{
+      background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.10));
+      color: rgba(255,255,255,.92);
+      box-shadow:
+        0 14px 28px rgba(0,0,0,.18),
+        0 0 0 2px rgba(255,255,255,.12) inset;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position:absolute;
+      left: 50%;
+      transform: translateX(calc(-50% + 170px));
+    }
+
+    .no:active{transform: translateX(calc(-50% + 170px)) scale(.98)}
+
+    .hint{
+      margin-top: 16px;
+      font-size: 13px;
+      opacity: .8;
+    }
+
+    .hidden{display:none !important}
+
+    /* Celebration */
+    .celebrateText{
+      font-family:"Lilita One", system-ui;
+      margin: 4px 0 14px;
+      font-size: clamp(34px, 10vw, 64px);
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 18px rgba(255,255,255,.35),
+        0 0 46px rgba(255, 45, 136, .55),
+        0 18px 40px rgba(0,0,0,.26);
+      -webkit-text-stroke: 1.2px rgba(255,255,255,.55);
+      animation: popIn .62s cubic-bezier(.18, .88, .26, 1.25) both;
+    }
+
+    @keyframes popIn{
+      0%{transform: scale(.65); opacity:0}
+      100%{transform: scale(1); opacity:1}
+    }
+
+    .gifWall{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .gifCard{
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
+      box-shadow: 0 16px 40px rgba(0,0,0,.22);
+      transform: translateZ(0);
+      animation: floaty 2.8s ease-in-out infinite;
+    }
+
+    .gifCard:nth-child(2){animation-delay:.2s}
+    .gifCard:nth-child(3){animation-delay:.35s}
+    .gifCard:nth-child(4){animation-delay:.5s}
+
+    @keyframes floaty{
+      0%,100%{transform: translateY(0)}
+      50%{transform: translateY(-6px)}
+    }
+
+    .gifCard img{
+      display:block;
+      width:100%;
+      height:140px;
+      object-fit:cover;
+    }
+
+    @media (min-width: 520px){
+      .gifCard img{height:160px}
+    }
+
+    .heartRain{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:2;
+      overflow:hidden;
+    }
+
+    .rainHeart{
+      position:absolute;
+      top:-10vh;
+      font-size: clamp(18px, 4.5vw, 34px);
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,.18)) drop-shadow(0 0 12px rgba(255,255,255,.25));
+      animation: fall linear forwards;
+      opacity:.95;
+    }
+
+    @keyframes fall{
+      to{transform: translateY(120vh) rotate(180deg)}
+    }
+
+    .doodle{
+      position:absolute;
+      z-index:1;
+      pointer-events:none;
+      font-family:"Lilita One", system-ui;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      color: rgba(255,255,255,.92);
+      opacity:0;
+      transform: scale(.8) rotate(var(--rot));
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.18));
+      animation: doodlePop .8s ease forwards;
+    }
+
+    @keyframes doodlePop{
+      0%{opacity:0; transform: scale(.6) rotate(var(--rot))}
+      100%{opacity:1; transform: scale(1) rotate(var(--rot))}
+    }
+
+    .srOnly{
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip: rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="bgFx" class="fx" aria-hidden="true"></canvas>
+    <canvas id="burstFx" class="fx" aria-hidden="true"></canvas>
+    <div class="glitter" aria-hidden="true"></div>
+
+    <div id="heartRain" class="heartRain hidden" aria-hidden="true"></div>
+
+    <main class="card" id="card" role="main">
+      <h1 id="headline" class="headline">AKU, WILL YOU BE MY VALENTINE?</h1>
+      <p id="sub" class="sub">Tap <b>YES</b>… there’s a surprise waiting 💘</p>
+
+      <section class="actions" id="actions">
+        <button class="yes" id="yesBtn" type="button">YES 💖</button>
+        <button class="no" id="noBtn" type="button" aria-disabled="true">NO 🙈</button>
+      </section>
+
+      <p class="hint" id="hint">(The <b>NO</b> button is shy… try to catch it.)</p>
+
+      <section id="celebration" class="hidden" aria-live="polite">
+        <div class="celebrateText" id="celebrateText">I KNEW YOU LOVE ME</div>
+        <div class="gifWall" id="gifWall" aria-label="Celebration GIFs"></div>
+        <div class="srOnly" id="srStatus">Celebration started.</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const heartEmojis = ['❤️','💖','💘','💝','💕','💞','💓'];
+    const doodles = ['LOVE','XOXO','BE MINE','KISSES','4EVER','MWAH','♥♥♥','💘','💞'];
+
+    const bgCanvas = document.getElementById('bgFx');
+    const burstCanvas = document.getElementById('burstFx');
+    const card = document.getElementById('card');
+    const headline = document.getElementById('headline');
+
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const actions = document.getElementById('actions');
+
+    const celebration = document.getElementById('celebration');
+    const sub = document.getElementById('sub');
+    const hint = document.getElementById('hint');
+
+    const heartRain = document.getElementById('heartRain');
+    const gifWall = document.getElementById('gifWall');
+
+    function rand(min, max){return Math.random()*(max-min)+min;}
+    function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+    function clamp(v, min, max){return Math.max(min, Math.min(max, v));}
+
+    function resizeCanvas(c){
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = c.getBoundingClientRect();
+      c.width = Math.floor(rect.width * dpr);
+      c.height = Math.floor(rect.height * dpr);
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      return ctx;
+    }
+
+    let bgCtx = resizeCanvas(bgCanvas);
+    let burstCtx = resizeCanvas(burstCanvas);
+
+    window.addEventListener('resize', () => {
+      bgCtx = resizeCanvas(bgCanvas);
+      burstCtx = resizeCanvas(burstCanvas);
+    }, {passive:true});
+
+    // Background floating hearts + sparkles
+    const bgParticles = [];
+
+    function spawnBgParticle(){
+      const w = bgCanvas.clientWidth;
+      const h = bgCanvas.clientHeight;
+      const isHeart = Math.random() < 0.74;
+      const size = isHeart ? rand(14, 34) : rand(1.2, 2.8);
+      bgParticles.push({
+        x: rand(0, w),
+        y: h + rand(10, 80),
+        vy: rand(0.25, 0.95),
+        vx: rand(-0.22, 0.22),
+        rot: rand(-0.6, 0.6),
+        vr: rand(-0.015, 0.015),
+        size,
+        alpha: rand(0.35, 0.95),
+        emoji: isHeart ? pick(heartEmojis) : null,
+        hue: rand(310, 360),
+        life: rand(8, 18)
+      });
+    }
+
+    function drawBg(){
+      if (prefersReducedMotion) return;
+      const w = bgCanvas.clientWidth;
+      const h = bgCanvas.clientHeight;
+      bgCtx.clearRect(0,0,w,h);
+
+      // Ensure steady density on mobile without melting the GPU
+      const target = Math.min(Math.max(Math.floor((w*h)/22000), 22), 55);
+      while(bgParticles.length < target) spawnBgParticle();
+
+      for (let i=bgParticles.length-1;i>=0;i--){
+        const p = bgParticles[i];
+        p.y -= p.vy;
+        p.x += p.vx;
+        p.rot += p.vr;
+        p.life -= 0.016;
+
+        if (p.emoji){
+          bgCtx.save();
+          bgCtx.globalAlpha = p.alpha;
+          bgCtx.translate(p.x, p.y);
+          bgCtx.rotate(p.rot);
+          bgCtx.font = `900 ${p.size}px system-ui, Apple Color Emoji, Segoe UI Emoji`;
+          bgCtx.shadowColor = 'rgba(255,255,255,.25)';
+          bgCtx.shadowBlur = 12;
+          bgCtx.fillText(p.emoji, -p.size/2, p.size/2);
+          bgCtx.restore();
+        } else {
+          bgCtx.save();
+          bgCtx.globalAlpha = p.alpha;
+          bgCtx.fillStyle = `hsla(${p.hue}, 100%, 92%, ${p.alpha})`;
+          bgCtx.shadowColor = 'rgba(255,255,255,.7)';
+          bgCtx.shadowBlur = 10;
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+          bgCtx.fill();
+          bgCtx.restore();
+        }
+
+        if (p.y < -80 || p.x < -120 || p.x > w + 120 || p.life <= 0){
+          bgParticles.splice(i,1);
+        }
+      }
+
+      requestAnimationFrame(drawBg);
+    }
+
+    // Confetti + firecracker bursts + fireworks
+    const bursts = [];
+
+    function burst(x, y, kind='confetti'){
+      const count = kind === 'firework' ? 58 : (kind === 'firecracker' ? 42 : 34);
+      const speed = kind === 'firework' ? 3.3 : (kind === 'firecracker' ? 3.0 : 2.6);
+      for (let i=0;i<count;i++){
+        const a = rand(0, Math.PI*2);
+        const s = speed * rand(0.5, 1.25);
+        bursts.push({
+          x, y,
+          vx: Math.cos(a)*s,
+          vy: Math.sin(a)*s,
+          g: kind === 'confetti' ? 0.045 : 0.03,
+          size: kind === 'confetti' ? rand(2.5, 5.5) : rand(1.8, 4.8),
+          rot: rand(0, Math.PI*2),
+          vr: rand(-0.25, 0.25),
+          alpha: 1,
+          life: kind === 'firework' ? rand(1.1, 1.6) : rand(0.75, 1.25),
+          hue: rand(320, 30 + 360),
+          kind
+        });
+      }
+    }
+
+    function drawBursts(){
+      const w = burstCanvas.clientWidth;
+      const h = burstCanvas.clientHeight;
+      burstCtx.clearRect(0,0,w,h);
+
+      for (let i=bursts.length-1;i>=0;i--){
+        const p = bursts[i];
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.life -= 0.016;
+        p.alpha = clamp(p.life, 0, 1);
+
+        burstCtx.save();
+        burstCtx.globalAlpha = p.alpha;
+        burstCtx.translate(p.x, p.y);
+        burstCtx.rotate(p.rot);
+
+        if (p.kind === 'confetti'){
+          burstCtx.fillStyle = `hsla(${p.hue}, 100%, 70%, ${p.alpha})`;
+          burstCtx.shadowColor = 'rgba(255,255,255,.35)';
+          burstCtx.shadowBlur = 10;
+          burstCtx.fillRect(-p.size, -p.size/2, p.size*2, p.size);
+        } else {
+          burstCtx.fillStyle = `hsla(${p.hue}, 100%, 85%, ${p.alpha})`;
+          burstCtx.shadowColor = `hsla(${p.hue}, 100%, 80%, ${p.alpha})`;
+          burstCtx.shadowBlur = 16;
+          burstCtx.beginPath();
+          burstCtx.arc(0,0,p.size,0,Math.PI*2);
+          burstCtx.fill();
+        }
+
+        burstCtx.restore();
+
+        if (p.life <= 0 || p.x < -80 || p.x > w+80 || p.y > h+120){
+          bursts.splice(i,1);
+        }
+      }
+
+      requestAnimationFrame(drawBursts);
+    }
+
+    function randomAmbientBursts(){
+      if (prefersReducedMotion) return;
+      const w = burstCanvas.clientWidth;
+      const h = burstCanvas.clientHeight;
+      const x = rand(w*0.12, w*0.88);
+      const y = rand(h*0.10, h*0.75);
+      const roll = Math.random();
+      if (roll < 0.55) burst(x,y,'confetti');
+      else if (roll < 0.82) burst(x,y,'firecracker');
+      else burst(x,y,'firework');
+
+      const next = rand(900, 1700);
+      setTimeout(randomAmbientBursts, next);
+    }
+
+    // NO button: dodge desktop cursor + mobile touch proximity, never accept click
+    function safeBounds(){
+      const pad = 14;
+      const vw = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+      const vh = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
+      const r = noBtn.getBoundingClientRect();
+      return {
+        minX: pad,
+        maxX: vw - r.width - pad,
+        minY: pad,
+        maxY: vh - r.height - pad
+      };
+    }
+
+    function moveNoButton(){
+      const b = safeBounds();
+      const x = rand(b.minX, b.maxX);
+      const y = rand(b.minY, b.maxY);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.transform = 'translateX(0)';
+      noBtn.animate([
+        { transform: 'translate3d(0,0,0) scale(1)' },
+        { transform: 'translate3d(0,0,0) scale(1.06)' },
+        { transform: 'translate3d(0,0,0) scale(1)' }
+      ], { duration: 220, easing: 'ease-out' });
+
+      // tiny confetti burst when it dodges
+      const rect = noBtn.getBoundingClientRect();
+      burst(rect.left + rect.width/2, rect.top + rect.height/2, 'confetti');
+    }
+
+    function nearNoButton(clientX, clientY){
+      const r = noBtn.getBoundingClientRect();
+      const cx = r.left + r.width/2;
+      const cy = r.top + r.height/2;
+      const dist = Math.hypot(clientX - cx, clientY - cy);
+      const threshold = Math.max(90, Math.min(150, r.width * 1.2));
+      return dist < threshold;
+    }
+
+    function onPointerMove(e){
+      if (celebrationStarted) return;
+      if (!e) return;
+      const x = e.clientX;
+      const y = e.clientY;
+      if (nearNoButton(x,y)) moveNoButton();
+    }
+
+    // On mobile: as finger comes down anywhere, if close to NO, dodge.
+    function onPointerDown(e){
+      if (celebrationStarted) return;
+      if (!e) return;
+      const x = e.clientX;
+      const y = e.clientY;
+      if (nearNoButton(x,y)){
+        e.preventDefault();
+        moveNoButton();
+      }
+    }
+
+    // Absolute: NO never works
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      moveNoButton();
+    });
+
+    window.addEventListener('pointermove', onPointerMove, {passive:true});
+    window.addEventListener('pointerdown', onPointerDown, {passive:false});
+
+    // Place NO button initially into a valid spot
+    requestAnimationFrame(() => {
+      const b = safeBounds();
+      noBtn.style.top = clamp((window.innerHeight * 0.5), b.minY, b.maxY) + 'px';
+      noBtn.style.left = clamp((window.innerWidth * 0.5) + 120, b.minX, b.maxX) + 'px';
+      noBtn.style.transform = 'translateX(0)';
+    });
+
+    // YES => full celebration
+    let celebrationStarted = false;
+
+    const gifUrls = [
+      'https://media.tenor.com/2roX3uxz_68AAAAC/couple-hugging-hug.gif',
+      'https://media.tenor.com/hZV2pVt7rO8AAAAC/proposal-propose.gif',
+      'https://media.tenor.com/pGk-kG3cS8wAAAAC/dance-cute.gif',
+      'https://media.tenor.com/Edz1jZ4oYyUAAAAC/kiss-love.gif'
+    ];
+
+    function buildGifWall(){
+      gifWall.innerHTML = '';
+      for (const url of gifUrls){
+        const wrap = document.createElement('div');
+        wrap.className = 'gifCard';
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.alt = 'Celebration GIF';
+        img.referrerPolicy = 'no-referrer';
+        img.src = url;
+        wrap.appendChild(img);
+        gifWall.appendChild(wrap);
+      }
+    }
+
+    function startHeartRain(){
+      heartRain.classList.remove('hidden');
+      const w = window.innerWidth;
+      const density = prefersReducedMotion ? 0 : Math.min(42, Math.max(18, Math.floor(w/18)));
+
+      for (let i=0;i<density;i++){
+        const el = document.createElement('div');
+        el.className = 'rainHeart';
+        el.textContent = pick(heartEmojis);
+        el.style.left = rand(0, 100) + 'vw';
+        el.style.animationDuration = rand(2.2, 4.6) + 's';
+        el.style.animationDelay = rand(0, 1.4) + 's';
+        el.style.opacity = rand(0.6, 1);
+        heartRain.appendChild(el);
+      }
+
+      // Keep raining
+      if (!prefersReducedMotion){
+        setInterval(() => {
+          const el = document.createElement('div');
+          el.className = 'rainHeart';
+          el.textContent = pick(heartEmojis);
+          el.style.left = rand(0, 100) + 'vw';
+          el.style.animationDuration = rand(2.2, 4.8) + 's';
+          el.style.opacity = rand(0.6, 1);
+          heartRain.appendChild(el);
+          setTimeout(() => el.remove(), 6000);
+        }, 240);
+      }
+    }
+
+    function spawnDoodle(){
+      const el = document.createElement('div');
+      el.className = 'doodle';
+      el.textContent = pick(doodles);
+      el.style.setProperty('--rot', `${rand(-14, 14)}deg`);
+      el.style.left = rand(4, 86) + 'vw';
+      el.style.top = rand(8, 84) + 'vh';
+      el.style.fontSize = rand(18, 34) + 'px';
+
+      const hue = rand(320, 360);
+      el.style.textShadow = `0 0 16px hsla(${hue},100%,80%,.55), 0 10px 22px rgba(0,0,0,.18)`;
+
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function megaCelebration(){
+      // Immediate big boom near the card
+      const r = card.getBoundingClientRect();
+      burst(r.left + r.width*0.2, r.top + r.height*0.2, 'firework');
+      burst(r.left + r.width*0.8, r.top + r.height*0.25, 'firecracker');
+      burst(r.left + r.width*0.5, r.top + r.height*0.55, 'confetti');
+
+      if (!prefersReducedMotion){
+        let doodleCount = 0;
+        const doodleTimer = setInterval(() => {
+          spawnDoodle();
+          doodleCount++;
+          if (doodleCount > 18) clearInterval(doodleTimer);
+        }, 220);
+
+        let fireworksCount = 0;
+        const fireworksTimer = setInterval(() => {
+          const w = burstCanvas.clientWidth;
+          const h = burstCanvas.clientHeight;
+          burst(rand(w*0.1, w*0.9), rand(h*0.06, h*0.65), Math.random() < 0.5 ? 'firework' : 'firecracker');
+          fireworksCount++;
+          if (fireworksCount > 16) clearInterval(fireworksTimer);
+        }, 320);
+      }
+    }
+
+    function startCelebration(){
+      if (celebrationStarted) return;
+      celebrationStarted = true;
+
+      // Hide question UI, show celebration
+      headline.classList.add('hidden');
+      sub.classList.add('hidden');
+      actions.classList.add('hidden');
+      hint.classList.add('hidden');
+
+      celebration.classList.remove('hidden');
+      buildGifWall();
+      startHeartRain();
+      megaCelebration();
+
+      // Make background more alive with faster random bursts
+      if (!prefersReducedMotion){
+        setTimeout(() => {
+          for (let i=0;i<8;i++){
+            setTimeout(() => {
+              burst(rand(80, window.innerWidth-80), rand(40, window.innerHeight*0.7), 'confetti');
+            }, i*120);
+          }
+        }, 80);
+      }
+    }
+
+    yesBtn.addEventListener('click', () => {
+      burst(yesBtn.getBoundingClientRect().left + yesBtn.offsetWidth/2, yesBtn.getBoundingClientRect().top + yesBtn.offsetHeight/2, 'confetti');
+      startCelebration();
+    });
+
+    // Tap the card for extra bursts (viral/interactive feel)
+    card.addEventListener('pointerdown', (e) => {
+      if (prefersReducedMotion) return;
+      const k = celebrationStarted ? (Math.random() < 0.5 ? 'firework' : 'confetti') : 'confetti';
+      burst(e.clientX, e.clientY, k);
+    }, {passive:true});
+
+    // Kick off animations
+    if (!prefersReducedMotion){
+      drawBg();
+      drawBursts();
+      setTimeout(randomAmbientBursts, 500);
+    } else {
+      // Reduced motion: still draw a calm static layer
+      drawBursts();
+      burst(window.innerWidth*0.5, window.innerHeight*0.25, 'confetti');
+    }
+  </script>
+</body>
+</html>
