@@ -612,11 +612,13 @@
 
     function nearNoButton(clientX, clientY){
       const r = noBtn.getBoundingClientRect();
-      const cx = r.left + r.width/2;
-      const cy = r.top + r.height/2;
-      const dist = Math.hypot(clientX - cx, clientY - cy);
-      const threshold = Math.max(90, Math.min(150, r.width * 1.2));
-      return dist < threshold;
+      const pad = 18;
+      return (
+        clientX >= (r.left - pad) &&
+        clientX <= (r.right + pad) &&
+        clientY >= (r.top - pad) &&
+        clientY <= (r.bottom + pad)
+      );
     }
 
     function onPointerMove(e){
